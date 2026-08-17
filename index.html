@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>LifeLineBloods — Online Blood Donor Registry</title>
+<meta name="description" content="LifeLineBloods online blood donor registry and emergency blood request platform.">
+<link rel="icon" type="image/png" href="assets/lifelinebloods-logo.png">
+<link rel="apple-touch-icon" href="assets/lifelinebloods-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d71920;--dark:#10131a;--muted:#697386;--bg:#f7f8fb;--card:#fff;--line:#e7e9ef;--green:#11845b;--shadow:0 18px 50px rgba(16,19,26,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--dark);background:var(--bg)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.container{width:min(1180px,92%);margin:auto}
+
+.brand-logo{width:46px;height:46px;object-fit:contain;border-radius:50%;display:block}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navin{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.logo{width:40px;height:40px;border-radius:13px;background:var(--red);color:white;display:grid;place-items:center;font-size:22px;box-shadow:0 8px 22px #d7192030}.links{display:flex;gap:22px;align-items:center}.links a{color:#424957;text-decoration:none;font-size:14px;font-weight:600}.nav-actions{display:flex;gap:8px}
+.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:700;transition:.2s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--red);color:#fff}.dark{background:var(--dark);color:#fff}.ghost{background:#fff;border:1px solid var(--line);color:var(--dark)}.danger{background:#fff0f0;color:#b3131a;border:1px solid #ffd0d0}.hidden{display:none!important}
+.hero{padding:78px 0 55px;background:radial-gradient(circle at 80% 15%,#ffdfe0 0,transparent 32%),linear-gradient(180deg,#fff 0,#f7f8fb 100%)}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center}.eyebrow{color:var(--red);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(38px,5vw,66px);line-height:1.02;margin:12px 0 18px;letter-spacing:-.045em}.hero p{font-size:18px;line-height:1.7;color:var(--muted);max-width:650px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.hero-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow)}.pulse{display:flex;align-items:center;gap:14px;padding:16px;background:#fff6f6;border-radius:18px}.heart{font-size:35px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{padding:16px;border:1px solid var(--line);border-radius:16px}.stat b{display:block;font-size:24px}.stat span{color:var(--muted);font-size:12px}
+.section{padding:65px 0}.section h2{font-size:34px;margin:0 0 10px}.lead{color:var(--muted);line-height:1.65}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}.feature,.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 30px #10131a07}.feature .ico{font-size:28px}.feature h3{margin:12px 0 8px}.feature p{color:var(--muted);line-height:1.6;font-size:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tab{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700}.tab.active{background:var(--dark);color:#fff}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.field{margin-bottom:14px}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #dfe2e8;border-radius:10px;outline:none;background:#fff}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #d7192015}.check{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#4f5868}.check input{margin-top:3px}
+.notice{padding:13px 15px;border-radius:12px;background:#f3f7ff;color:#3d5b8a;font-size:13px;margin-bottom:15px}.success{background:#edf9f3;color:#126947}.error{background:#fff1f1;color:#a9151d}
+.searchbar{display:grid;grid-template-columns:1fr 180px 150px;gap:10px;margin:20px 0}.donors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.donor{padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff}.blood{display:inline-grid;place-items:center;min-width:48px;height:48px;border-radius:14px;background:#fff0f0;color:var(--red);font-weight:800;font-size:17px}.donor-head{display:flex;justify-content:space-between;align-items:center}.badge{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:800;background:#edf9f3;color:var(--green)}.meta{font-size:12px;color:var(--muted);line-height:1.7}.donor-actions{display:flex;gap:8px;margin-top:12px}.donor-actions .btn{flex:1}
+.modal{position:fixed;inset:0;background:#10131a99;z-index:50;display:grid;place-items:center;padding:18px}.modal-box{background:#fff;width:min(620px,100%);max-height:90vh;overflow:auto;border-radius:22px;padding:24px}.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.close{border:0;background:#f1f2f5;width:36px;height:36px;border-radius:50%;font-size:18px}
+.dashboard{display:grid;grid-template-columns:240px 1fr;gap:18px}.side{align-self:start;position:sticky;top:90px}.side button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:12px;border-radius:10px;margin-bottom:5px;font-weight:700}.side button.active{background:#fff0f0;color:var(--red)}.dash-content{min-width:0}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi{background:#fff;border:1px solid var(--line);padding:18px;border-radius:16px}.kpi b{font-size:25px}.kpi span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{padding:12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.table th{color:var(--muted);font-size:11px;text-transform:uppercase}.adminbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.tag{padding:5px 9px;border-radius:8px;background:#f0f1f4;font-size:11px;font-weight:700}
+.idcard{width:min(650px,100%);aspect-ratio:1.586;background:linear-gradient(135deg,#171a21,#3b1012);color:#fff;border-radius:22px;padding:28px;position:relative;overflow:hidden}.idcard:after{content:"";position:absolute;width:280px;height:280px;border:50px solid #ffffff08;border-radius:50%;right:-80px;top:-100px}.idtop{display:flex;justify-content:space-between;align-items:center}.idbrand{font-weight:800}.idblood{font-size:48px;font-weight:900;color:#ff6b70}.idbody{margin-top:38px}.idname{font-size:26px;font-weight:800}.idrow{display:flex;gap:40px;margin-top:18px}.idrow small{display:block;color:#c7cbd4;font-size:10px}.idrow b{display:block;margin-top:4px}.qr{position:absolute;right:28px;bottom:25px;background:#fff;padding:8px;border-radius:10px;width:105px;height:105px}
+.footer{padding:40px 0;border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:13px}.footerin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:850px){.hero-grid,.dashboard{grid-template-columns:1fr}.features,.donors,.grid3{grid-template-columns:1fr 1fr}.links{display:none}.side{position:static}.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.features,.donors,.grid2,.grid3{grid-template-columns:1fr}.searchbar{grid-template-columns:1fr}.nav-actions .ghost{display:none}.hero{padding-top:45px}.panel{padding:18px}.idcard{padding:20px}.idbody{margin-top:25px}.idrow{gap:18px}.idname{font-size:20px}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+ <div class="container navin">
+  <div class="brand"><img class="brand-logo" src="assets/lifelinebloods-logo.png" alt="LifeLineBloods logo"><span>LifeLineBloods</span></div>
+  <div class="links"><a href="#home">Home</a><a href="#find">Find Donors</a><a href="#request">Blood Request</a><a href="#about">About</a></div>
+  <div class="nav-actions"><button class="btn ghost" onclick="openModal('loginModal')">Login</button><button class="btn primary" onclick="openModal('registerModal')">Register</button></div>
+ </div>
+</nav>
+
+<main id="home">
+<section class="hero">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">Online blood donor registry</div>
+   <h1>When every minute matters, find the right donor faster.</h1>
+   <p>LifeLineBloods connects verified blood donors with people searching for help. Register, manage your donor profile, search by blood group and area, and respond to blood requests.</p>
+   <div class="hero-actions"><button class="btn primary" onclick="openModal('registerModal')">Become a Registered Donor</button><a class="btn ghost" href="#find">Find a Donor</a></div>
+   <div class="stats"><div class="stat"><b id="statDonors">0</b><span>Registered donors</span></div><div class="stat"><b id="statVerified">0</b><span>Verified donors</span></div><div class="stat"><b id="statRequests">0</b><span>Blood requests</span></div></div>
+  </div>
+  <div class="hero-card">
+   <div class="pulse"><div class="heart">🩸</div><div><b>Emergency-ready registry</b><br><small>Search public donor information without exposing private details.</small></div></div>
+   <div style="margin-top:20px"><b>Built-in features</b><p class="lead">Authentication • Donor profiles • Location selection • Verification • Requests • Admin controls • Donor ID • QR code</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="container">
+  <h2>Everything in one platform</h2><p class="lead">A complete starter platform for a blood donor registry. Eligibility and actual donation decisions must always follow medical and local requirements.</p>
+  <div class="features">
+   <div class="feature"><div class="ico">🔐</div><h3>Secure accounts</h3><p>Email/password authentication with separate donor and admin experiences.</p></div>
+   <div class="feature"><div class="ico">📍</div><h3>Location support</h3><p>Use browser location or enter an address so donors can be found by area.</p></div>
+   <div class="feature"><div class="ico">🩸</div><h3>Smart search</h3><p>Filter public donor cards by blood group, city/area and availability status.</p></div>
+   <div class="feature"><div class="ico">✅</div><h3>Verification</h3><p>Admins can review donors and mark profiles as verified.</p></div>
+   <div class="feature"><div class="ico">🪪</div><h3>Digital donor ID</h3><p>Verified donors get a downloadable ID card with a QR code.</p></div>
+   <div class="feature"><div class="ico">🚨</div><h3>Blood requests</h3><p>Create urgent requests and allow registered donors to view and respond.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="find">
+ <div class="container">
+  <h2>Find a donor</h2><p class="lead">Only privacy-safe public information is shown here.</p>
+  <div class="searchbar">
+   <input id="findText" placeholder="Search city, area or donor name" oninput="renderDonors()">
+   <select id="findBlood" onchange="renderDonors()"><option value="">All blood groups</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+   <button class="btn primary" onclick="renderDonors()">Search</button>
+  </div>
+  <div id="donorList" class="donors"></div>
+ </div>
+</section>
+
+<section class="section" id="request">
+ <div class="container">
+  <div class="panel">
+   <h2>Blood request</h2><p class="lead">Submit a request with the minimum information needed for matching. Do not post sensitive medical information publicly.</p>
+   <div id="requestNotice"></div>
+   <div class="grid2">
+    <div class="field"><label>Patient / requester name</label><input id="rqName" placeholder="Name"></div>
+    <div class="field"><label>Blood group needed</label><select id="rqBlood"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+    <div class="field"><label>Hospital / location</label><input id="rqPlace" placeholder="Hospital or area"></div>
+    <div class="field"><label>Contact number</label><input id="rqPhone" placeholder="Phone number"></div>
+   </div>
+   <div class="field"><label>Additional note</label><textarea id="rqNote" rows="3" placeholder="Urgency or other useful information"></textarea></div>
+   <button class="btn primary" onclick="submitRequest()">Submit Blood Request</button>
+  </div>
+ </div>
+</section>
+
+<section class="section hidden" id="dashboard">
+ <div class="container">
+  <div class="dashboard">
+   <aside class="side">
+    <div class="card"><b id="sideName">Donor</b><div id="sideEmail" class="meta"></div><hr style="border:0;border-top:1px solid var(--line);margin:15px 0">
+     <button class="active" onclick="showDash('overview',this)">Overview</button><button onclick="showDash('profile',this)">My Profile</button><button onclick="showDash('idcard',this)">Donor ID</button><button onclick="showDash('requests',this)">Requests</button><button onclick="logout()">Logout</button>
+    </div>
+   </aside>
+   <div class="dash-content">
+    <div id="dash-overview" class="dashpage">
+     <h2>Donor dashboard</h2><div class="kpis"><div class="kpi"><b id="dBlood">—</b><span>Blood group</span></div><div class="kpi"><b id="dStatus">Pending</b><span>Verification</span></div><div class="kpi"><b id="dLast">—</b><span>Last donation</span></div><div class="kpi"><b id="dArea">—</b><span>Area</span></div></div>
+     <div class="card" style="margin-top:16px"><h3>Safety & eligibility</h3><p class="lead">This registry does not determine medical eligibility. A donor should meet the requirements of an authorised blood centre and local health guidance before donating.</p></div>
+    </div>
+    <div id="dash-profile" class="dashpage hidden"><div class="panel"><h2>Edit profile</h2><div id="profileNotice"></div><div class="grid2">
+      <div class="field"><label>Full name</label><input id="pName"></div><div class="field"><label>Phone</label><input id="pPhone"></div>
+      <div class="field"><label>Blood group</label><select id="pBlood"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+      <div class="field"><label>Date of birth</label><input id="pDob" type="date"></div>
+      <div class="field"><label>Area / city</label><input id="pArea"></div><div class="field"><label>Last donation date (if applicable)</label><input id="pLast" type="date"></div>
+     </div><div class="field"><label>Address</label><input id="pAddress"></div><button class="btn primary" onclick="saveProfile()">Save changes</button></div></div>
+    <div id="dash-idcard" class="dashpage hidden"><div class="panel"><h2>Digital donor ID</h2><p class="lead">Available for verified donor accounts.</p><div id="idCardArea"></div></div></div>
+    <div id="dash-requests" class="dashpage hidden"><div class="panel"><h2>Open blood requests</h2><div id="dashRequests"></div></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section hidden" id="admin">
+ <div class="container">
+  <div class="adminbar"><div><h2 style="margin:0">Admin panel</h2><div class="meta">Manage donors and blood requests</div></div><button class="btn danger" onclick="adminLogout()">Admin logout</button></div>
+  <div class="kpis"><div class="kpi"><b id="aDonors">0</b><span>Donors</span></div><div class="kpi"><b id="aPending">0</b><span>Pending verification</span></div><div class="kpi"><b id="aVerified">0</b><span>Verified</span></div><div class="kpi"><b id="aReq">0</b><span>Requests</span></div></div>
+  <div class="panel" style="margin-top:18px"><h3>Donor management</h3><div class="tablewrap"><table class="table"><thead><tr><th>Name</th><th>Blood</th><th>Area</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminDonors"></tbody></table></div></div>
+  <div class="panel" style="margin-top:18px"><h3>Blood requests</h3><div class="tablewrap"><table class="table"><thead><tr><th>Patient</th><th>Blood</th><th>Location</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminRequests"></tbody></table></div></div>
+ </div>
+</section>
+</main>
+
+<footer class="footer"><div class="container footerin"><span>© 2026 LifeLineBloods</span><span>Privacy-first donor registry • Use only with appropriate consent and verification</span></div></footer>
+
+<!-- Login -->
+<div id="loginModal" class="modal hidden"><div class="modal-box"><div class="modal-top"><h2>Login</h2><button class="close" onclick="closeModal('loginModal')">×</button></div><div id="loginNotice"></div>
+ <div class="field"><label>Email</label><input id="loginEmail" type="email"></div><div class="field"><label>Password</label><input id="loginPass" type="password"></div><button class="btn primary" style="width:100%" onclick="login()">Login</button><p class="meta" style="margin-top:12px">Admin accounts are normal Firebase Auth users whose email is listed in <code>ADMIN_EMAILS</code> below.</p>
+</div></div>
+
+<!-- Register -->
+<div id="registerModal" class="modal hidden"><div class="modal-box"><div class="modal-top"><h2>Register as donor</h2><button class="close" onclick="closeModal('registerModal')">×</button></div><div id="regNotice"></div>
+ <div class="grid2"><div class="field"><label>Full name</label><input id="rName"></div><div class="field"><label>Email</label><input id="rEmail" type="email"></div><div class="field"><label>Password</label><input id="rPass" type="password" minlength="6"></div><div class="field"><label>Phone</label><input id="rPhone"></div>
+ <div class="field"><label>Date of birth</label><input id="rDob" type="date"></div><div class="field"><label>Blood group</label><select id="rBlood"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+ <div class="field"><label>Area / city</label><input id="rArea" placeholder="Example: Coimbatore"></div><div class="field"><label>Last donation date (optional)</label><input id="rLast" type="date"></div></div>
+ <div class="field"><label>Address</label><div style="display:flex;gap:8px"><input id="rAddress" style="flex:1"><button class="btn ghost" onclick="useLocation('rAddress','rArea')">📍 Pin location</button></div></div>
+ <label class="check"><input id="rPast" type="checkbox" onchange="toggleLast()"> I have donated blood before.</label>
+ <label class="check" style="margin-top:9px"><input id="rConsent" type="checkbox"> I agree to have the minimum profile information shown to verified registry users for donor matching.</label>
+ <button class="btn primary" style="width:100%;margin-top:16px" onclick="registerDonor()">Create donor account</button>
+</div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+import { getDatabase, ref, set, get, update, push, onValue } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js";
+
+/* ===================== FIREBASE CONFIG =====================
+   Replace every value below with your Firebase Web App config.
+   Firebase Console → Project settings → Your apps → Web app.
+*/
+const firebaseConfig = {
+  apiKey: "AIzaSyASroGWvE0NActXe5RzvvO3vXji_zViRbg",
+  authDomain: "lifelinebloods-ef8b7.firebaseapp.com",
+  databaseURL: "https://lifelinebloods-ef8b7-default-rtdb.firebaseio.com",
+  projectId: "lifelinebloods-ef8b7",
+  storageBucket: "lifelinebloods-ef8b7.firebasestorage.app",
+  messagingSenderId: "530142939882",
+  appId: "1:530142939882:web:1cdb999b265216c89ae593",
+  measurementId: "G-FR3ZTVFYB0"
+
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+let currentUser = null, donorsCache = {}, requestsCache = {};
+
+const $ = id => document.getElementById(id);
+window.openModal = id => $(id).classList.remove("hidden");
+window.closeModal = id => $(id).classList.add("hidden");
+
+function notice(id,msg,type="error"){ $(id).innerHTML = `<div class="notice ${type}">${msg}</div>`; }
+function esc(v=""){return String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
+function ageFromDob(d){if(!d)return 0;const b=new Date(d),t=new Date();let a=t.getFullYear()-b.getFullYear();if(t.getMonth()<b.getMonth()||(t.getMonth()===b.getMonth()&&t.getDate()<b.getDate()))a--;return a;}
+async function isAdmin(uid){
+  if(!uid)return false;
+  const snap=await get(ref(db,"admins/"+uid+"/role"));
+  return snap.exists() && snap.val()==="admin";
+}
+
+window.toggleLast=()=>{ $("rLast").disabled=!$("rPast").checked; if(!$("rPast").checked)$("rLast").value=""; };
+window.toggleLast();
+
+window.useLocation=async(inputId,areaId)=>{
+  if(!navigator.geolocation){alert("Location is not supported by this browser.");return}
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    const {latitude,longitude}=pos.coords;
+    $(inputId).value=`Pinned location: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
+    try{
+      const res=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+      const data=await res.json();
+      const a=data.address||{};
+      $(inputId).value=data.display_name||$(inputId).value;
+      $(areaId).value=a.city||a.town||a.village||a.suburb||a.county||"";
+    }catch(e){}
+  },()=>alert("Location permission was not granted. You can enter the address manually."));
+};
+
+window.registerDonor=async()=>{
+ try{
+  const name=$("rName").value.trim(),email=$("rEmail").value.trim(),pass=$("rPass").value,phone=$("rPhone").value.trim(),dob=$("rDob").value,blood=$("rBlood").value,area=$("rArea").value.trim(),address=$("rAddress").value.trim(),last=$("rLast").value;
+  if(!name||!email||!pass||!phone||!dob||!area||!address)return notice("regNotice","Please complete all required fields.");
+  if(ageFromDob(dob)<18)return notice("regNotice","Donor registration is restricted to adults. Please follow your local blood-centre eligibility requirements.");
+  if(!$("rConsent").checked)return notice("regNotice","Please provide consent for the registry listing.");
+  const cred=await createUserWithEmailAndPassword(auth,email,pass);
+  await updateProfile(cred.user,{displayName:name});
+  const donorData={uid:cred.user.uid,name,email,phone,dob,bloodGroup:blood,area,address,lastDonation:last||"",verified:false,available:true,createdAt:Date.now(),updatedAt:Date.now()};
+  const publicData={uid:cred.user.uid,name,bloodGroup:blood,area,verified:false,available:true,phone};
+  await set(ref(db,"donors/"+cred.user.uid),donorData);
+  await set(ref(db,"publicDonors/"+cred.user.uid),publicData);
+  closeModal("registerModal"); alert("Account created. Your donor profile is pending admin verification."); loadUser(cred.user);
+ }catch(e){notice("regNotice",friendlyError(e))}
+};
+
+window.login=async()=>{
+ try{
+  const c=await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPass").value);
+  closeModal("loginModal"); loadUser(c.user);
+ }catch(e){notice("loginNotice",friendlyError(e))}
+};
+window.logout=()=>signOut(auth);
+window.adminLogout=()=>{ $("admin").classList.add("hidden"); window.scrollTo({top:0,behavior:"smooth"}); };
+
+function friendlyError(e){
+ const map={"auth/invalid-credential":"Invalid email or password.","auth/email-already-in-use":"An account with this email already exists.","auth/weak-password":"Use a stronger password.","auth/invalid-email":"Please enter a valid email.","auth/network-request-failed":"Network error. Please try again."};
+ return map[e.code]||e.message||"Something went wrong.";
+}
+
+onAuthStateChanged(auth, async user=>{
+ currentUser=user;
+ if(!user){$("dashboard").classList.add("hidden");return}
+ if(await isAdmin(user.uid)){ $("dashboard").classList.add("hidden"); $("admin").classList.remove("hidden"); renderAdmin(); window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"}); }
+ else loadUser(user);
+});
+
+async function loadUser(user){
+ const snap=await get(ref(db,"donors/"+user.uid));
+ if(!snap.exists()){alert("Donor profile not found.");return}
+ const d=snap.val();
+ $("dashboard").classList.remove("hidden"); $("admin").classList.add("hidden");
+ $("sideName").textContent=d.name||"Donor"; $("sideEmail").textContent=d.email||user.email;
+ $("dBlood").textContent=d.bloodGroup||"—"; $("dStatus").textContent=d.verified?"Verified":"Pending";
+ $("dLast").textContent=d.lastDonation||"Not provided"; $("dArea").textContent=d.area||"—";
+ ["pName","pPhone","pDob","pArea","pLast","pAddress"].forEach((x)=>$(x).value="");
+ $("pName").value=d.name||"";$("pPhone").value=d.phone||"";$("pDob").value=d.dob||"";$("pBlood").value=d.bloodGroup||"O+";$("pArea").value=d.area||"";$("pLast").value=d.lastDonation||"";$("pAddress").value=d.address||"";
+ renderIdCard(d); renderDashRequests();
+ $("dashboard").scrollIntoView({behavior:"smooth"});
+}
+
+window.saveProfile=async()=>{
+ if(!currentUser)return;
+ try{
+  const data={name:$("pName").value.trim(),phone:$("pPhone").value.trim(),dob:$("pDob").value,bloodGroup:$("pBlood").value,area:$("pArea").value.trim(),lastDonation:$("pLast").value,address:$("pAddress").value.trim(),updatedAt:Date.now()};
+  await update(ref(db,"donors/"+currentUser.uid),data);
+  await update(ref(db,"publicDonors/"+currentUser.uid),{name:data.name,bloodGroup:data.bloodGroup,area:data.area,phone:data.phone,updatedAt:Date.now()});
+  notice("profileNotice","Profile updated successfully.","success"); loadUser(currentUser);
+ }catch(e){notice("profileNotice",friendlyError(e))}
+};
+
+window.showDash=(name,btn)=>{
+ document.querySelectorAll(".dashpage").forEach(x=>x.classList.add("hidden")); $("dash-"+name).classList.remove("hidden");
+ document.querySelectorAll(".side button").forEach(x=>x.classList.remove("active")); if(btn)btn.classList.add("active");
+ if(name==="idcard")getCurrentDonor();
+ if(name==="requests")renderDashRequests();
+};
+async function getCurrentDonor(){const s=await get(ref(db,"donors/"+currentUser.uid));if(s.exists())renderIdCard(s.val());}
+
+function renderIdCard(d){
+ const area=$("idCardArea");
+ if(!d.verified){area.innerHTML='<div class="notice">Your ID card becomes available after admin verification.</div>';return}
+ const id="LBLD-"+String(d.uid||"").slice(0,8).toUpperCase();
+ const qrData=encodeURIComponent(JSON.stringify({donorId:id,name:d.name,bloodGroup:d.bloodGroup,verified:true}));
+ area.innerHTML=`<div class="idcard"><div class="idtop"><div class="idbrand">♥ LifeLineBloods</div><div class="idblood">${esc(d.bloodGroup)}</div></div><div class="idbody"><div class="idname">${esc(d.name)}</div><div style="margin-top:6px;color:#c7cbd4">VERIFIED BLOOD DONOR</div><div class="idrow"><div><small>DONOR ID</small><b>${id}</b></div><div><small>AREA</small><b>${esc(d.area)}</b></div></div></div><img class="qr" alt="QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${qrData}"></div><div style="margin-top:12px"><button class="btn primary" onclick="window.print()">Print / Save as PDF</button></div>`;
+}
+
+window.renderDonors=()=>{
+ const text=($("findText").value||"").toLowerCase(),blood=$("findBlood").value;
+ const arr=Object.values(donorsCache).filter(d=>d.verified&&d.available!==false&&(!blood||d.bloodGroup===blood)&&(!text||[d.name,d.area].join(" ").toLowerCase().includes(text)));
+ $("donorList").innerHTML=arr.length?arr.map(d=>`<div class="donor"><div class="donor-head"><div class="blood">${esc(d.bloodGroup)}</div><span class="badge">✓ Verified</span></div><h3>${esc(d.name)}</h3><div class="meta">📍 ${esc(d.area||"Area not specified")}<br>Eligibility status: Registry verified</div><div class="donor-actions"><a class="btn primary" href="tel:${esc(d.phone)}">Call</a><button class="btn ghost" onclick='showDonor("${esc(d.uid)}")'>Details</button></div></div>`).join(""):'<div class="notice" style="grid-column:1/-1">No matching verified donors found.</div>';
+};
+
+window.showDonor=uid=>{
+ const d=donorsCache[uid];if(!d)return;
+ alert(`Verified donor\\n\\nName: ${d.name}\\nBlood group: ${d.bloodGroup}\\nArea: ${d.area||"Not specified"}\\n\\nPrivate details are hidden. Use Call to contact the donor.`);
+};
+
+window.submitRequest=async()=>{
+ const user=auth.currentUser;
+ if(!user)return notice("requestNotice","Please login before submitting a blood request.");
+ const data={requesterUid:user.uid,name:$("rqName").value.trim(),bloodGroup:$("rqBlood").value,place:$("rqPlace").value.trim(),phone:$("rqPhone").value.trim(),note:$("rqNote").value.trim(),status:"Open",createdAt:Date.now()};
+ if(!data.name||!data.place||!data.phone)return notice("requestNotice","Please complete the required fields.");
+ try{const r=push(ref(db,"requests"));await set(r,data);notice("requestNotice","Blood request submitted successfully.","success");$("rqName").value="";$("rqPlace").value="";$("rqPhone").value="";$("rqNote").value="";}catch(e){notice("requestNotice",friendlyError(e))}
+};
+
+function renderDashRequests(){
+ const arr=Object.values(requestsCache).filter(r=>r.status==="Open");
+ $("dashRequests").innerHTML=arr.length?arr.slice(0,20).map(r=>`<div class="card" style="margin-bottom:10px"><div class="donor-head"><b>${esc(r.bloodGroup)} needed</b><span class="tag">${esc(r.status)}</span></div><div class="meta">${esc(r.place)} • ${esc(r.name)}</div><div style="margin-top:8px"><a class="btn primary" href="tel:${esc(r.phone)}">Contact requester</a></div></div>`).join(""):'<div class="notice">No open blood requests.</div>';
+}
+
+async function renderAdmin(){
+ const donorSnap=await get(ref(db,"donors"));
+ const arr=Object.values(donorSnap.val()||{}),req=Object.values(requestsCache);
+ $("aDonors").textContent=arr.length;$("aPending").textContent=arr.filter(d=>!d.verified).length;$("aVerified").textContent=arr.filter(d=>d.verified).length;$("aReq").textContent=req.length;
+ $("adminDonors").innerHTML=arr.map(d=>`<tr><td>${esc(d.name)}</td><td>${esc(d.bloodGroup)}</td><td>${esc(d.area)}</td><td>${esc(d.phone)}</td><td>${d.verified?'<span class="badge">Verified</span>':'<span class="tag">Pending</span>'}</td><td>${d.verified?`<button class="btn danger" onclick="verifyDonor('${esc(d.uid)}',false)">Unverify</button>`:`<button class="btn primary" onclick="verifyDonor('${esc(d.uid)}',true)">Verify</button>`}</td></tr>`).join("")||'<tr><td colspan="6">No donors.</td></tr>';
+ $("adminRequests").innerHTML=req.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.bloodGroup)}</td><td>${esc(r.place)}</td><td>${esc(r.phone)}</td><td><span class="tag">${esc(r.status)}</span></td><td>${r.status==="Open"?`<button class="btn ghost" onclick="closeRequest('${esc(r.id)}')">Close</button>`:"—"}</td></tr>`).join("")||'<tr><td colspan="6">No requests.</td></tr>';
+}
+window.verifyDonor=async(uid,value)=>{
+  await update(ref(db,"donors/"+uid),{verified:value,verifiedAt:value?Date.now():null});
+  await update(ref(db,"publicDonors/"+uid),{verified:value});
+  renderAdmin();
+};
+window.closeRequest=async(id)=>{await update(ref(db,"requests/"+id),{status:"Closed",closedAt:Date.now()});renderAdmin();};
+
+onValue(ref(db,"publicDonors"),s=>{donorsCache=s.val()||{};renderDonors();});
+onValue(ref(db,"requests"),s=>{requestsCache=s.val()||{};Object.keys(requestsCache).forEach(k=>requestsCache[k].id=k);renderDashRequests();renderAdmin();});
+</script>
+</body>
+</html>
